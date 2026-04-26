@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoRoute - Tukar Poin Karbon</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f8fafc;
+            min-height: 100vh;
+            color: #334155;
+        }
+
+        /* Header Statis */
+        .header-top {
+            background: #2E7D32;
+            padding: 20px;
+            color: white;
+            display: flex;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            margin-right: 15px;
+        }
+
+        /* Card Saldo Poin - Tidak Menumpuk */
+        .balance-section {
+            background: linear-gradient(135deg, #2E7D32 0%, #1b5e20 100%);
+            padding: 30px 20px;
+            text-align: center;
+            color: white;
+            border-radius: 0 0 25px 25px;
+            margin-bottom: 20px;
+        }
+
+        .balance-section span {
+            font-size: 13px;
+            opacity: 0.9;
+            display: block;
+        }
+
+        .balance-section h1 {
+            font-size: 32px;
+            margin-top: 5px;
+        }
+
+        /* Kategori - Horizontal Scroll yang Bersih */
+        .category-container {
+            margin-bottom: 20px;
+        }
+
+        .category-scroll {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 5px 20px;
+            scrollbar-width: none;
+        }
+
+        .category-scroll::-webkit-scrollbar { display: none; }
+
+        .cat-tag {
+            background: white;
+            padding: 8px 18px;
+            border-radius: 20px;
+            white-space: nowrap;
+            font-size: 12px;
+            font-weight: 600;
+            color: #64748b;
+            border: 1px solid #e2e8f0;
+            cursor: pointer;
+        }
+
+        .cat-tag.active {
+            background: #2E7D32;
+            color: white;
+            border-color: #2E7D32;
+        }
+
+        /* Grid Produk / Reward */
+        .section-title {
+            padding: 0 20px;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .reward-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            padding: 0 20px 30px 20px;
+        }
+
+        .reward-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #f1f5f9;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+
+        .reward-banner {
+            width: 100%;
+            height: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+        }
+
+        .reward-info {
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .reward-info h4 {
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 8px;
+            height: 34px;
+            overflow: hidden;
+        }
+
+        .reward-price {
+            color: #2E7D32;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .btn-redeem {
+            display: block;
+            text-align: center;
+            background: #2E7D32;
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-redeem:active {
+            transform: scale(0.95);
+            background: #1b5e20;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-top">
+        <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i></a>
+        <span style="font-weight: 600;">Tukar Poin</span>
+    </div>
+
+    <div class="balance-section">
+        <span>Saldo Poin Karbon</span>
+        <h1><i class="fas fa-leaf"></i> 1.250</h1>
+    </div>
+
+    <div class="category-container">
+        <div class="category-scroll">
+            <div class="cat-tag active">Semua</div>
+            <div class="cat-tag">Voucher</div>
+            <div class="cat-tag">Makanan</div>
+            <div class="cat-tag">Zakat Karbon</div>
+            <div class="cat-tag">Merchandise</div>
+        </div>
+    </div>
+
+    <h3 class="section-title">Katalog Hadiah</h3>
+
+    <div class="reward-grid">
+        
+        <div class="reward-card">
+            <div class="reward-banner" style="background: #e0f2fe; color: #0369a1;">
+                <i class="fas fa-ticket-alt"></i>
+            </div>
+            <div class="reward-info">
+                <h4>Voucher Teman Bus Palopo</h4>
+                <p class="reward-price">200 Poin</p>
+                <a href="konfirmasitukar.html" class="btn-redeem">Tukar</a>
+            </div>
+        </div>
+
+        <div class="reward-card">
+            <div class="reward-banner" style="background: #fef3c7; color: #b45309;">
+                <i class="fas fa-utensils"></i>
+            </div>
+            <div class="reward-info">
+                <h4>Diskon 20% Kantin Sehat</h4>
+                <p class="reward-price">350 Poin</p>
+                <a href="konfirmasitukar.html" class="btn-redeem">Tukar</a>
+            </div>
+        </div>
+
+        <div class="reward-card">
+            <div class="reward-banner" style="background: #dcfce7; color: #15803d;">
+                <i class="fas fa-seedling"></i>
+            </div>
+            <div class="reward-info">
+                <h4>Adopsi Bibit Mangrove</h4>
+                <p class="reward-price">1.000 Poin</p>
+                <a href="konfirmasitukar.html" class="btn-redeem">Tukar</a>
+            </div>
+        </div>
+
+        <div class="reward-card">
+            <div class="reward-banner" style="background: #f3e8ff; color: #7e22ce;">
+                <i class="fas fa-mobile-alt"></i>
+            </div>
+            <div class="reward-info">
+                <h4>Pulsa / Paket Data 5k</h4>
+                <p class="reward-price">600 Poin</p>
+                <a href="konfirmasitukar.html" class="btn-redeem">Tukar</a>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

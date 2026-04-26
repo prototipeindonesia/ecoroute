@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoRoute - Pilih Jenis Laporan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f8fafc;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .back-btn {
+            background: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            margin-right: 15px;
+        }
+
+        .title-section h2 { font-size: 20px; color: #1e293b; font-weight: 600; }
+        .title-section p { font-size: 13px; color: #64748b; }
+
+        .category-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .report-card {
+            background: white;
+            padding: 25px 15px;
+            border-radius: 20px;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border: 1px solid #f1f5f9;
+        }
+
+        .report-card:active { transform: scale(0.95); background: #fdf2f2; }
+        .report-card i { font-size: 32px; margin-bottom: 12px; display: block; }
+        .report-card span { font-size: 13px; font-weight: 600; color: #334155; }
+
+        .ic-red { color: #ef4444; }
+        .ic-orange { color: #f59e0b; }
+        .ic-blue { color: #3b82f6; }
+        .ic-green { color: #10b981; }
+
+        .info-card {
+            margin-top: 30px;
+            background: #eff6ff;
+            padding: 15px;
+            border-radius: 15px;
+            display: flex;
+            gap: 12px;
+            border: 1px solid #dbeafe;
+        }
+
+        .info-card i { color: #3b82f6; font-size: 18px; }
+        .info-card p { font-size: 11px; color: #1e40af; line-height: 1.6; }
+    </style>
+</head>
+<body>
+
+    <div class="header-top">
+        <a href="index.html" class="back-btn"><i class="fas fa-chevron-left"></i></a>
+        <div class="title-section">
+            <h2>Lapor Kondisi</h2>
+            <p>Pilih kejadian yang ingin dilaporkan</p>
+        </div>
+    </div>
+
+    <div class="category-container">
+        <a href="macetparah.html" class="report-card">
+            <i class="fas fa-traffic-light ic-red"></i>
+            <span>Macet Parah</span>
+        </a>
+        <a href="kecelakaan.html" class="report-card">
+            <i class="fas fa-car-crash ic-orange"></i>
+            <span>Kecelakaan</span>
+        </a>
+        <a href="polusi.html" class="report-card">
+            <i class="fas fa-smog ic-blue"></i>
+            <span>Polusi Udara</span>
+        </a>
+        <a href="jalanrusak.html" class="report-card">
+            <i class="fas fa-road ic-green"></i>
+            <span>Jalan Rusak</span>
+        </a>
+    </div>
+
+    <div class="info-card">
+        <i class="fas fa-star"></i>
+        <p>Laporan yang valid akan membantu sistem <strong>Digital Twin</strong> mengoptimalkan rute hijau untuk pengguna lain. Dapatkan 20 poin setiap laporan!</p>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoRoute - Pusat Bantuan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f0f4f8;
+            min-height: 100vh;
+            padding: 20px;
+            padding-bottom: 40px;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .back-btn {
+            color: #333;
+            text-decoration: none;
+            font-size: 20px;
+            margin-right: 15px;
+        }
+
+        h2 { font-size: 18px; font-weight: 600; color: #1e293b; }
+
+        /* Search Help */
+        .search-help {
+            background: white;
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        }
+
+        .search-help i { color: #2E7D32; margin-right: 12px; }
+        .search-help input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 14px;
+        }
+
+        /* FAQ Accordion Style */
+        .faq-section h3 {
+            font-size: 15px;
+            margin-bottom: 15px;
+            color: #475569;
+            padding-left: 5px;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        .faq-question {
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .faq-question span { font-size: 13px; font-weight: 500; color: #333; }
+        .faq-question i { font-size: 12px; color: #bbb; transition: 0.3s; }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            font-size: 12px;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        /* Contact Support */
+        .contact-card {
+            background: linear-gradient(135deg, #2E7D32 0%, #1b5e20 100%);
+            padding: 20px;
+            border-radius: 20px;
+            color: white;
+            margin-top: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-card i { font-size: 30px; opacity: 0.8; }
+        .contact-info h4 { font-size: 14px; margin-bottom: 4px; }
+        .contact-info p { font-size: 11px; opacity: 0.9; margin-bottom: 10px; }
+        
+        .btn-wa {
+            background: #25d366;
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-top">
+        <a href="profil.html" class="back-btn"><i class="fas fa-arrow-left"></i></a>
+        <h2>Pusat Bantuan</h2>
+    </div>
+
+    <div class="search-help">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Cari masalah atau pertanyaan...">
+    </div>
+
+    <div class="faq-section">
+        <h3>Pertanyaan Populer</h3>
+        
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+                <span>Bagaimana cara menukar poin?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p style="padding-bottom: 15px;">Anda dapat pergi ke halaman "Tukar" di navigasi bawah, pilih voucher yang diinginkan, lalu klik tombol "Tukar Sekarang" jika poin Anda mencukupi.</p>
+            </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+                <span>Poin saya tidak bertambah?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p style="padding-bottom: 15px;">Pastikan GPS Anda aktif saat melakukan perjalanan. Poin akan masuk setelah perjalanan selesai divalidasi oleh sistem dalam 5-10 menit.</p>
+            </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+                <span>Cara melaporkan jalan rusak?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p style="padding-bottom: 15px;">Pilih menu "Lapor" di dashboard, pilih kategori "Jalan Rusak", ambil foto sebagai bukti, dan tuliskan deskripsi singkat kejadian.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="contact-card">
+        <i class="fas fa-headset"></i>
+        <div class="contact-info">
+            <h4>Butuh Bantuan Lebih?</h4>
+            <p>Admin kami siap melayani Anda 24/7 untuk kendala teknis.</p>
+            <a href="https://wa.me/628123456789" class="btn-wa">
+                <i class="fab fa-whatsapp"></i> Chat WhatsApp
+            </a>
+        </div>
+    </div>
+
+    <script>
+        function toggleFaq(element) {
+            const answer = element.querySelector('.faq-answer');
+            const icon = element.querySelector('.faq-question i');
+            
+            if (answer.style.maxHeight) {
+                answer.style.maxHeight = null;
+                answer.style.paddingTop = "0";
+                icon.style.transform = "rotate(0deg)";
+            } else {
+                answer.style.maxHeight = answer.scrollHeight + "px";
+                answer.style.paddingTop = "5px";
+                icon.style.transform = "rotate(180deg)";
+            }
+        }
+    </script>
+
+</body>
+</html>

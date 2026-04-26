@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoRoute - Keamanan Akun</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f0f4f8;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .back-btn {
+            color: #333;
+            text-decoration: none;
+            font-size: 20px;
+            margin-right: 15px;
+        }
+
+        h2 { font-size: 18px; font-weight: 600; color: #1e293b; }
+
+        /* Security Card Section */
+        .security-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .setting-item:last-child { border-bottom: none; }
+
+        .setting-info h4 { font-size: 13px; color: #1e293b; margin-bottom: 2px; }
+        .setting-info p { font-size: 11px; color: #64748b; }
+
+        /* Toggle Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 22px;
+        }
+
+        .switch input { opacity: 0; width: 0; height: 0; }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #cbd5e1;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px; width: 16px;
+            left: 3px; bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider { background-color: #2E7D32; }
+        input:checked + .slider:before { transform: translateX(22px); }
+
+        .btn-action {
+            color: #2E7D32;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* Device History */
+        .device-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 0;
+        }
+
+        .device-icon {
+            width: 40px;
+            height: 40px;
+            background: #f1f5f9;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #475569;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-top">
+        <a href="profil.html" class="back-btn"><i class="fas fa-arrow-left"></i></a>
+        <h2>Keamanan Akun</h2>
+    </div>
+
+    <div class="security-card">
+        <span class="section-title">Akses Login</span>
+        
+        <div class="setting-item">
+            <div class="setting-info">
+                <h4>Kata Sandi</h4>
+                <p>Terakhir diubah 2 bulan lalu</p>
+            </div>
+            <a href="#" class="btn-action" onclick="alert('Alur ganti password dimulai...')">Ubah</a>
+        </div>
+
+        <div class="setting-item">
+            <div class="setting-info">
+                <h4>Otentikasi 2 Faktor</h4>
+                <p>Amankan akun dengan verifikasi tambahan</p>
+            </div>
+            <label class="switch">
+                <input type="checkbox">
+                <span class="slider"></span>
+            </label>
+        </div>
+    </div>
+
+    <div class="security-card">
+        <span class="section-title">Privasi & Data</span>
+        
+        <div class="setting-item">
+            <div class="setting-info">
+                <h4>Izin Lokasi</h4>
+                <p>Diperlukan untuk fitur navigasi rute</p>
+            </div>
+            <label class="switch">
+                <input type="checkbox" checked>
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="setting-item">
+            <div class="setting-info">
+                <h4>Biometrik (Sidik Jari)</h4>
+                <p>Masuk lebih cepat & aman</p>
+            </div>
+            <label class="switch">
+                <input type="checkbox">
+                <span class="slider"></span>
+            </label>
+        </div>
+    </div>
+
+    <div class="security-card">
+        <span class="section-title">Perangkat Terhubung</span>
+        
+        <div class="device-item">
+            <div class="device-icon"><i class="fas fa-mobile-alt"></i></div>
+            <div class="setting-info">
+                <h4>Samsung Galaxy S21 (Sesi Ini)</h4>
+                <p>Palopo, Indonesia • Aktif sekarang</p>
+            </div>
+        </div>
+
+        <div class="device-item">
+            <div class="device-icon"><i class="fas fa-laptop"></i></div>
+            <div class="setting-info">
+                <h4>Chrome di Windows 11</h4>
+                <p>Makassar, Indonesia • 3 hari lalu</p>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 15px;">
+            <a href="#" style="color: #ef4444; font-size: 12px; font-weight: 600; text-decoration: none;">
+                Keluarkan dari Semua Perangkat
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

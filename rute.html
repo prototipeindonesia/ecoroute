@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoRoute - Navigasi Rute</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f0f4f8;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding-bottom: 90px; /* Ruang untuk navbar bawah agar tidak menutupi info rute */
+        }
+
+        /* Header Pencarian */
+        .search-container {
+            padding: 20px;
+            background: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            z-index: 10;
+        }
+
+        .search-bar {
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .search-bar i { color: #2E7D32; margin-right: 12px; }
+        .search-bar input {
+            border: none;
+            background: transparent;
+            width: 100%;
+            outline: none;
+            font-size: 14px;
+            color: #333;
+        }
+
+        /* Area Peta */
+        .map-area {
+            flex-grow: 1;
+            background: #e2e8f0;
+            position: relative;
+            background-image: linear-gradient(rgba(255,255,255,0.2), rgba(255,255,255,0.2)), url('https://api.placeholder.com/600/1000');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Floating Tools */
+        .map-tools {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .tool-btn {
+            background: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            color: #475569;
+            text-decoration: none;
+        }
+
+        /* Kartu Info Rute */
+        .route-info-card {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            z-index: 5;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .eco-badge {
+            background: #E8F5E9;
+            color: #2e7d32;
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .route-stats {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-item span:first-child {
+            font-size: 11px;
+            color: #777;
+        }
+
+        .stat-item span:last-child {
+            font-size: 15px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .btn-go {
+            width: 100%;
+            background: #2E7D32;
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Bottom Navbar - Disamakan dengan index.html */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
+            border-radius: 20px 20px 0 0;
+            z-index: 1000;
+        }
+
+        .nav-item {
+            color: #bbb;
+            text-decoration: none;
+            font-size: 20px;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+        }
+
+        .nav-item.active {
+            color: #2E7D32;
+        }
+
+        .nav-item span {
+            font-size: 10px;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="search-container">
+        <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Masukkan lokasi tujuan..." value="Kantin Universitas">
+        </div>
+    </div>
+
+    <div class="map-area">
+        <div class="map-tools">
+            <div class="tool-btn"><i class="fas fa-location-arrow"></i></div>
+            <div class="tool-btn"><i class="fas fa-layer-group"></i></div>
+        </div>
+
+        <div class="route-info-card">
+            <div class="card-header">
+                <div>
+                    <h4 style="font-size: 15px; color: #333;">Rute Rendah Emisi</h4>
+                    <p style="font-size: 12px; color: #777;">Melalui jalur rindang</p>
+                </div>
+                <div class="eco-badge">
+                    <i class="fas fa-leaf"></i> Terbaik
+                </div>
+            </div>
+
+            <div class="route-stats">
+                <div class="stat-item">
+                    <span>Waktu</span>
+                    <span>12 Menit</span>
+                </div>
+                <div class="stat-item">
+                    <span>Jarak</span>
+                    <span>1.2 Km</span>
+                </div>
+                <div class="stat-item">
+                    <span>CO₂ Hemat</span>
+                    <span>0.4 kg</span>
+                </div>
+            </div>
+
+            <button class="btn-go" onclick="alert('Navigasi dimulai...')">Mulai Perjalanan</button>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>Beranda</span>
+        </a>
+        <a href="rute.html" class="nav-item active">
+            <i class="fas fa-map-marked-alt"></i>
+            <span>Rute</span>
+        </a>
+        <a href="laporan.html" class="nav-item">
+            <i class="fas fa-chart-line"></i>
+            <span>Laporan</span>
+        </a>
+        <a href="profil.html" class="nav-item">
+            <i class="fas fa-user-circle"></i>
+            <span>Profil</span>
+        </a>
+    </nav>
+
+</body>
+</html>

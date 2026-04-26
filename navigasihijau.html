@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoRoute - Navigasi Hijau</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top Search Bar Area */
+        .search-container {
+            background: white;
+            padding: 20px;
+            border-radius: 0 0 25px 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: #333;
+            font-size: 18px;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .input-box {
+            display: flex;
+            align-items: center;
+            background: #f1f5f9;
+            padding: 12px 15px;
+            border-radius: 12px;
+        }
+
+        .input-box i {
+            color: #2E7D32;
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .input-box input {
+            border: none;
+            background: transparent;
+            outline: none;
+            width: 100%;
+            font-size: 14px;
+            color: #333;
+        }
+
+        /* Map Placeholder */
+        #map-area {
+            flex-grow: 1;
+            background: #e2e8f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #94a3b8;
+            font-weight: 600;
+            position: relative;
+            min-height: 300px;
+            overflow: hidden;
+        }
+
+        /* Animasi "Digital Twin" sederhana */
+        .pulse {
+            width: 20px;
+            height: 20px;
+            background: rgba(46, 125, 50, 0.4);
+            border-radius: 50%;
+            position: absolute;
+            animation: pulse-animation 2s infinite;
+        }
+
+        @keyframes pulse-animation {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(4); opacity: 0; }
+        }
+
+        /* Route Selection Sheet */
+        .route-sheet {
+            background: white;
+            padding: 20px;
+            border-radius: 25px 25px 0 0;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+        }
+
+        .sheet-handle {
+            width: 40px;
+            height: 5px;
+            background: #cbd5e1;
+            border-radius: 10px;
+            margin: 0 auto 15px;
+        }
+
+        .route-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border: 2px solid #f1f5f9;
+            border-radius: 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .route-card.selected {
+            border-color: #4CAF50;
+            background: #f0fdf4;
+        }
+
+        .route-info h4 { font-size: 14px; color: #333; }
+        .route-info p { font-size: 12px; color: #64748b; }
+
+        .route-meta { text-align: right; }
+        .carbon-badge {
+            background: #E8F5E9;
+            color: #2E7D32;
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .btn-start {
+            width: 100%;
+            padding: 15px;
+            background: #2E7D32;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        /* Floating Actions for other features */
+        .floating-nav {
+            position: fixed;
+            right: 20px;
+            bottom: 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .float-btn {
+            width: 45px;
+            height: 45px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            color: #2E7D32;
+            text-decoration: none;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="search-container">
+        <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Kembali</a>
+        <div class="input-group">
+            <div class="input-box">
+                <i class="fas fa-location-dot"></i>
+                <input type="text" value="Lokasi Saya" readonly>
+            </div>
+            <div class="input-box">
+                <i class="fas fa-flag-checkered" style="color: #2196F3;"></i>
+                <input type="text" placeholder="Cari tujuan rute hijau...">
+            </div>
+        </div>
+    </div>
+
+    <div id="map-area">
+        <div class="pulse"></div>
+        <i class="fas fa-map-marked-alt fa-3x"></i>
+        <p style="margin-top: 15px;">Digital Twin Aktif...</p>
+    </div>
+
+    <div class="floating-nav">
+        <a href="lapormacet.html" class="float-btn" title="Lapor"><i class="fas fa-bullhorn"></i></a>
+        <a href="leaderboard.html" class="float-btn" title="Peringkat"><i class="fas fa-trophy"></i></a>
+        <a href="tukarpoin.html" class="float-btn" title="Hadiah"><i class="fas fa-gift"></i></a>
+    </div>
+
+    <div class="route-sheet">
+        <div class="sheet-handle"></div>
+        <h3 style="font-size: 16px; margin-bottom: 15px; color: #333;">Pilih Opsi Navigasi</h3>
+
+        <div class="route-card" onclick="selectRoute(this)">
+            <div class="route-info">
+                <h4>Opsi Tercepat 🚗</h4>
+                <p>25 menit • 4.2 km</p>
+            </div>
+            <div class="route-meta">
+                <p style="font-size: 12px; font-weight: 600; color: #ef4444;">3.2 kg CO₂</p>
+                <span class="carbon-badge" style="background: #fee2e2; color: #b91c1c;">+0 Poin</span>
+            </div>
+        </div>
+
+        <div class="route-card selected" onclick="selectRoute(this)">
+            <div class="route-info">
+                <h4>Opsi Terhijau 🌿</h4>
+                <p>32 menit • 3.8 km</p>
+            </div>
+            <div class="route-meta">
+                <p style="font-size: 12px; font-weight: 600; color: #2E7D32;">1.5 kg CO₂</p>
+                <span class="carbon-badge">+50 Poin Karbon</span>
+            </div>
+        </div>
+
+        <button class="btn-start" onclick="window.location.href='rute.html'">Mulai Perjalanan</button>
+    </div>
+
+    <script>
+        function selectRoute(element) {
+            // Hapus kelas selected dari semua kartu
+            document.querySelectorAll('.route-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            // Tambahkan ke yang diklik
+            element.classList.add('selected');
+        }
+    </script>
+
+</body>
+</html>

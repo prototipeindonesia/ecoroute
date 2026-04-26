@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoRoute - Dashboard Utama</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f0f4f8;
+            min-height: 100vh;
+            padding-bottom: 90px; /* Ruang ekstra untuk navbar bawah */
+        }
+
+        /* Header Section */
+        .header {
+            background: linear-gradient(135deg, #2E7D32 0%, #2196F3 100%);
+            padding: 40px 20px 60px 20px;
+            color: white;
+            border-radius: 0 0 30px 30px;
+            text-align: left;
+        }
+
+        .user-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-info h2 {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .user-info p {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .profile-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            object-fit: cover;
+        }
+
+        /* Stats Card */
+        .stats-container {
+            margin: -40px 20px 20px 20px;
+        }
+
+        .stats-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 18px;
+            color: #2E7D32;
+        }
+
+        .stat-item p {
+            font-size: 11px;
+            color: #777;
+            text-transform: uppercase;
+        }
+
+        .banner {
+            margin: 20px;
+            padding: 15px;
+            background: #E8F5E9;
+            border-left: 5px solid #2E7D32;
+            border-radius: 10px;
+            font-size: 12px;
+            color: #2E7D32;
+        }
+
+        .section-title {
+            padding: 0 25px;
+            margin-bottom: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            padding: 0 20px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-card:active {
+            transform: scale(0.95);
+        }
+
+        .feature-card i {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        /* Feature Colors */
+        .nav-green i { color: #4CAF50; }
+        .leaderboard i { color: #FFC107; }
+        .report i { color: #F44336; }
+        .reward i { color: #2196F3; }
+
+        .feature-card span {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Bottom Navbar */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
+            border-radius: 20px 20px 0 0;
+            z-index: 1000;
+        }
+
+        .nav-item {
+            color: #bbb;
+            text-decoration: none;
+            font-size: 20px;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .nav-item.active {
+            color: #2E7D32;
+        }
+
+        .nav-item span {
+            font-size: 10px;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="user-info">
+            <div>
+                <p>Halo, Selamat Pagi!</p>
+                <h2>Pejuang Hijau 🌿</h2>
+            </div>
+            <a href="profil.html">
+                <img src="https://ui-avatars.com/api/?name=User&background=4CAF50&color=fff" alt="Profile" class="profile-img">
+            </a>
+        </div>
+    </div>
+
+    <div class="stats-container">
+        <div class="stats-card">
+            <div class="stat-item">
+                <h3>1.250</h3>
+                <p>Poin Karbon</p>
+            </div>
+            <div style="border-left: 1px solid #eee;"></div>
+            <div class="stat-item">
+                <h3>42.5 kg</h3>
+                <p>CO₂ Terhemat</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="banner">
+        <strong>Tips Hari Ini:</strong> Gunakan rute hijau untuk mendapatkan bonus 2x poin di jam sibuk!
+    </div>
+
+    <h2 class="section-title">Layanan Utama</h2>
+
+    <div class="features-grid">
+        <a href="navigasihijau.html" class="feature-card nav-green">
+            <i class="fas fa-route"></i>
+            <span>Navigasi Hijau</span>
+        </a>
+        <a href="leaderboard.html" class="feature-card leaderboard">
+            <i class="fas fa-trophy"></i>
+            <span>Leaderboard</span>
+        </a>
+        <a href="lapormacet.html" class="feature-card report">
+            <i class="fas fa-bullhorn"></i>
+            <span>Lapor Macet</span>
+        </a>
+        <a href="tukarpoin.html" class="feature-card reward">
+            <i class="fas fa-gift"></i>
+            <span>Tukar Poin</span>
+        </a>
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item active">
+            <i class="fas fa-home"></i>
+            <span>Beranda</span>
+        </a>
+        <a href="rute.html" class="nav-item">
+            <i class="fas fa-map-marked-alt"></i>
+            <span>Rute</span>
+        </a>
+        <a href="laporan.html" class="nav-item">
+            <i class="fas fa-chart-line"></i>
+            <span>Laporan</span>
+        </a>
+        <a href="profil.html" class="nav-item">
+            <i class="fas fa-user-circle"></i>
+            <span>Profil</span>
+        </a>
+    </nav>
+
+    <script>
+        // Logika aktif sederhana (opsional)
+        console.log("EcoRoute Dashboard Ready.");
+    </script>
+</body>
+</html>

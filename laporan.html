@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoRoute - Laporan Kontribusi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f0f4f8;
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        /* Header */
+        .header {
+            background: #2E7D32;
+            padding: 30px 20px;
+            color: white;
+            border-radius: 0 0 25px 25px;
+            margin-bottom: 20px;
+        }
+
+        .header h2 { font-size: 20px; font-weight: 600; }
+        .header p { font-size: 12px; opacity: 0.9; }
+
+        /* Resume Cards */
+        .summary-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            padding: 0 20px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .card i { font-size: 20px; margin-bottom: 5px; }
+        .card .val { font-size: 18px; font-weight: 600; color: #333; }
+        .card .lbl { font-size: 11px; color: #777; }
+
+        /* Chart Placeholder */
+        .chart-section {
+            margin: 0 20px 25px 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        .chart-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .bar-container {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            height: 150px;
+            padding-top: 10px;
+        }
+
+        .bar {
+            width: 30px;
+            background: #E8F5E9;
+            border-radius: 5px;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .bar.active { background: #2E7D32; }
+
+        .bar-label {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 10px;
+            color: #777;
+        }
+
+        /* Recent Activity */
+        .history-section {
+            padding: 0 20px;
+        }
+
+        .history-item {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .history-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+        }
+
+        .history-info h4 { font-size: 13px; color: #333; }
+        .history-info p { font-size: 11px; color: #999; }
+        .history-pts { margin-left: auto; font-weight: 600; color: #2E7D32; font-size: 13px; }
+
+        /* Bottom Navbar (Sesuai index.html) */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
+            border-radius: 20px 20px 0 0;
+            z-index: 1000;
+        }
+
+        .nav-item {
+            color: #bbb;
+            text-decoration: none;
+            font-size: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+        }
+
+        .nav-item.active { color: #2E7D32; }
+        .nav-item span { font-size: 10px; margin-top: 4px; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h2>Laporan Aktivitas</h2>
+        <p>Statistik kontribusi hijau Anda bulan ini</p>
+    </div>
+
+    <div class="summary-container">
+        <div class="card">
+            <i class="fas fa-leaf" style="color: #4CAF50;"></i>
+            <span class="val">42.5 kg</span>
+            <span class="lbl">CO₂ Terhemat</span>
+        </div>
+        <div class="card">
+            <i class="fas fa-bullhorn" style="color: #F44336;"></i>
+            <span class="val">18</span>
+            <span class="lbl">Total Laporan</span>
+        </div>
+    </div>
+
+    <div class="chart-section">
+        <div class="chart-title">
+            <span>Efisiensi Mingguan</span>
+            <span style="color: #2E7D32; font-size: 12px;">+12%</span>
+        </div>
+        <div class="bar-container">
+            <div class="bar" style="height: 40%;"><span class="bar-label">Min</span></div>
+            <div class="bar" style="height: 70%;"><span class="bar-label">Sen</span></div>
+            <div class="bar" style="height: 55%;"><span class="bar-label">Sel</span></div>
+            <div class="bar active" style="height: 90%;"><span class="bar-label">Rab</span></div>
+            <div class="bar" style="height: 65%;"><span class="bar-label">Kam</span></div>
+            <div class="bar" style="height: 45%;"><span class="bar-label">Jum</span></div>
+            <div class="bar" style="height: 30%;"><span class="bar-label">Sab</span></div>
+        </div>
+    </div>
+
+    <div class="history-section">
+        <h3 style="font-size: 15px; margin-bottom: 15px; padding-left: 5px;">Aktivitas Terakhir</h3>
+        
+        <div class="history-item">
+            <div class="history-icon" style="background: #FFF3E0; color: #FF9800;">
+                <i class="fas fa-car-crash"></i>
+            </div>
+            <div class="history-info">
+                <h4>Lapor Kecelakaan</h4>
+                <p>Jl. Jend. Sudirman • 2 jam lalu</p>
+            </div>
+            <div class="history-pts">+20 Pts</div>
+        </div>
+
+        <div class="history-item">
+            <div class="history-icon" style="background: #E3F2FD; color: #2196F3;">
+                <i class="fas fa-route"></i>
+            </div>
+            <div class="history-info">
+                <h4>Perjalanan Hijau</h4>
+                <p>Kampus - Rumah • Kemarin</p>
+            </div>
+            <div class="history-pts">+15 Pts</div>
+        </div>
+
+        <div class="history-item">
+            <div class="history-icon" style="background: #FFEBEE; color: #F44336;">
+                <i class="fas fa-traffic-light"></i>
+            </div>
+            <div class="history-info">
+                <h4>Lapor Macet Parah</h4>
+                <p>Simpang Empat • 2 hari lalu</p>
+            </div>
+            <div class="history-pts">+20 Pts</div>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>Beranda</span>
+        </a>
+        <a href="rute.html" class="nav-item">
+            <i class="fas fa-map-marked-alt"></i>
+            <span>Rute</span>
+        </a>
+        <a href="laporan.html" class="nav-item active">
+            <i class="fas fa-chart-line"></i>
+            <span>Laporan</span>
+        </a>
+        <a href="profil.html" class="nav-item">
+            <i class="fas fa-user-circle"></i>
+            <span>Profil</span>
+        </a>
+    </nav>
+
+</body>
+</html>

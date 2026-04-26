@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konfirmasi Penukaran - EcoRoute</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f8fafc;
+            min-height: 100vh;
+            padding: 20px;
+            color: #334155;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .back-btn {
+            color: #333;
+            text-decoration: none;
+            font-size: 20px;
+            margin-right: 15px;
+        }
+
+        h2 { font-size: 18px; font-weight: 600; }
+
+        /* Card Detail Produk */
+        .summary-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .product-icon {
+            width: 80px;
+            height: 80px;
+            background: #e0f2fe;
+            color: #0369a1;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 32px;
+            margin: 0 auto 15px;
+        }
+
+        .summary-card h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .summary-card p {
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        /* Detail Harga */
+        .detail-section {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 14px;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .label { color: #64748b; }
+        .value { font-weight: 600; color: #1e293b; }
+        .total-value { color: #2E7D32; font-size: 16px; }
+
+        /* Info Penting */
+        .info-box {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            padding: 15px;
+            border-radius: 12px;
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .info-box i { color: #f59e0b; margin-top: 3px; }
+        .info-box p { font-size: 11px; color: #92400e; line-height: 1.5; }
+
+        /* Action Buttons */
+        .btn-confirm {
+            width: 100%;
+            background: #2E7D32;
+            color: white;
+            padding: 18px;
+            border: none;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.2);
+            transition: 0.3s;
+        }
+
+        .btn-confirm:active {
+            transform: scale(0.98);
+        }
+
+        .cancel-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #ef4444;
+            font-size: 14px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-top">
+        <a href="tukarpoin.html" class="back-btn"><i class="fas fa-arrow-left"></i></a>
+        <h2>Konfirmasi Penukaran</h2>
+    </div>
+
+    <div class="summary-card">
+        <div class="product-icon">
+            <i class="fas fa-ticket-alt"></i>
+        </div>
+        <h3>Voucher Teman Bus</h3>
+        <p>Potongan tarif perjalanan bus antar kota</p>
+    </div>
+
+    <div class="detail-section">
+        <div class="detail-row">
+            <span class="label">Saldo Poin Saat Ini</span>
+            <span class="value">1.250 Pts</span>
+        </div>
+        <div class="detail-row">
+            <span class="label">Biaya Penukaran</span>
+            <span class="value">-200 Pts</span>
+        </div>
+        <div class="detail-row" style="margin-top: 10px; border-top: 2px dashed #f1f5f9; padding-top: 20px;">
+            <span class="label" style="font-weight: 600; color: #1e293b;">Sisa Saldo Poin</span>
+            <span class="value total-value">1.050 Pts</span>
+        </div>
+    </div>
+
+    <div class="info-box">
+        <i class="fas fa-info-circle"></i>
+        <p>Voucher akan dikirimkan ke menu "Voucher Saya" di halaman profil dan berlaku selama 30 hari setelah penukaran.</p>
+    </div>
+
+    <button class="btn-confirm" onclick="prosesTukar()">Konfirmasi & Tukar</button>
+    <a href="tukarpoin.html" class="cancel-link">Batalkan Penukaran</a>
+
+    <script>
+        function prosesTukar() {
+            alert('Penukaran Berhasil! Kode voucher Anda telah dikirim ke profil.');
+            window.location.href = 'index.html';
+        }
+    </script>
+
+</body>
+</html>

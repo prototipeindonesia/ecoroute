@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoRoute - Lapor Polusi Udara</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+        body { background: #fff; min-height: 100vh; padding: 20px; }
+
+        .header-top { display: flex; align-items: center; margin-bottom: 30px; }
+        .back-btn { color: #333; text-decoration: none; font-size: 20px; margin-right: 15px; }
+        h2 { font-size: 18px; color: #333; font-weight: 600; }
+
+        .input-group { margin-bottom: 20px; }
+        label { display: block; font-size: 13px; font-weight: 600; color: #64748b; margin-bottom: 8px; }
+
+        .aqi-preview {
+            background: #eff6ff;
+            padding: 12px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            font-size: 12px;
+            color: #1e40af;
+            border: 1px solid #bfdbfe;
+        }
+        .aqi-preview i { color: #3b82f6; margin-right: 10px; }
+
+        .upload-area {
+            width: 100%;
+            height: 150px;
+            background: #f8fafc;
+            border: 2px dashed #cbd5e1;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #94a3b8;
+            cursor: pointer;
+        }
+
+        textarea {
+            width: 100%;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 15px;
+            font-size: 14px;
+            background: #f8fafc;
+            outline: none;
+            resize: none;
+        }
+
+        .btn-send {
+            width: 100%;
+            background: #3b82f6; /* Warna Biru untuk Laporan Polusi/Udara */
+            color: white;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
+        }
+
+        .info-eco {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f0fdf4;
+            border-radius: 12px;
+            border: 1px solid #dcfce7;
+            display: flex;
+            gap: 10px;
+        }
+        .info-eco i { color: #16a34a; }
+        .info-eco p { font-size: 11px; color: #166534; line-height: 1.5; }
+    </style>
+</head>
+<body>
+
+    <div class="header-top">
+        <a href="lapormacet.html" class="back-btn"><i class="fas fa-arrow-left"></i></a>
+        <h2>Lapor Polusi Udara</h2>
+    </div>
+
+    <div class="input-group">
+        <label>Indikator Udara Lokasi</label>
+        <div class="aqi-preview">
+            <i class="fas fa-wind"></i>
+            Data sensor terdekat menunjukkan kategori: Sedang
+        </div>
+    </div>
+
+    <div class="input-group">
+        <label>Foto Sumber Polusi (Opsional)</label>
+        <div class="upload-area">
+            <i class="fas fa-camera fa-2x"></i>
+            <p style="font-size: 11px; margin-top: 8px;">Ambil foto asap/debu tebal</p>
+        </div>
+    </div>
+
+    <div class="input-group">
+        <label>Deskripsi Kejadian</label>
+        <textarea rows="4" placeholder="Contoh: Asap pembakaran sampah yang sangat pekat..."></textarea>
+    </div>
+
+    <button class="btn-send" onclick="submitPolusi()">Kirim Laporan</button>
+
+    <div class="info-eco">
+        <i class="fas fa-leaf"></i>
+        <p>Laporan Anda membantu sistem merekomendasikan jalur yang lebih sehat bagi pesepeda dan pejalan kaki.</p>
+    </div>
+
+    <script>
+        function submitPolusi() {
+            alert('Terima kasih! Laporan polusi udara telah diterima untuk memperbarui peta kualitas udara real-time.');
+            window.location.href = 'index.html';
+        }
+    </script>
+
+</body>
+</html>

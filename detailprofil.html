@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoRoute - Detail Profil</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f0f4f8;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .back-btn {
+            color: #333;
+            text-decoration: none;
+            font-size: 20px;
+            margin-right: 15px;
+        }
+
+        h2 { font-size: 18px; font-weight: 600; color: #1e293b; }
+
+        /* Form Styling */
+        .form-container {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 14px;
+            color: #1e293b;
+            outline: none;
+            background: #f8fafc;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #2E7D32;
+            background: #fff;
+        }
+
+        .input-group input[readonly] {
+            background: #f1f5f9;
+            color: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        /* Stats in Detail */
+        .rank-info {
+            display: flex;
+            align-items: center;
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            gap: 15px;
+        }
+
+        .rank-info i {
+            font-size: 24px;
+            color: #2E7D32;
+        }
+
+        .rank-text h4 { font-size: 14px; color: #1b5e20; }
+        .rank-text p { font-size: 11px; color: #2E7D32; }
+
+        .btn-save {
+            width: 100%;
+            background: #2E7D32;
+            color: white;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.2);
+        }
+
+        .btn-save:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-top">
+        <a href="profil.html" class="back-btn"><i class="fas fa-arrow-left"></i></a>
+        <h2>Sunting Profil</h2>
+    </div>
+
+    <div class="rank-info">
+        <i class="fas fa-medal"></i>
+        <div class="rank-text">
+            <h4>Peringkat: Eco Warrior</h4>
+            <p>500 poin lagi untuk mencapai rank Legend</p>
+        </div>
+    </div>
+
+    <div class="form-container">
+        <div class="input-group">
+            <label>Nama Lengkap</label>
+            <input type="text" value="Pejuang Hijau">
+        </div>
+
+        <div class="input-group">
+            <label>Email</label>
+            <input type="email" value="pejuanghijau@ecoroute.com" readonly>
+        </div>
+
+        <div class="input-group">
+            <label>Nomor Telepon</label>
+            <input type="tel" value="081234567890">
+        </div>
+
+        <div class="input-group">
+            <label>Kota Domisili</label>
+            <input type="text" value="Palopo">
+        </div>
+
+        <div class="input-group">
+            <label>Instansi / Sekolah</label>
+            <input type="text" placeholder="Masukkan instansi anda...">
+        </div>
+
+        <button class="btn-save" onclick="saveProfile()">Simpan Perubahan</button>
+    </div>
+
+    <script>
+        function saveProfile() {
+            alert('Profil Anda telah berhasil diperbarui!');
+            window.location.href = 'profil.html';
+        }
+    </script>
+
+</body>
+</html>
